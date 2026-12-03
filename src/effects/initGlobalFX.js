@@ -1,5 +1,4 @@
 import { initBackgroundFX } from "./backgroundFX";
-import { initCursorFX } from "./cursorFX";
 
 let initialized = false;
 let cleanupFns = [];
@@ -10,7 +9,7 @@ export const initGlobalFX = () => {
   }
 
   initialized = true;
-  cleanupFns = [initBackgroundFX(), initCursorFX()].filter(Boolean);
+  cleanupFns = [initBackgroundFX()].filter(Boolean);
 
   return () => {
     cleanupFns.forEach((cleanup) => {

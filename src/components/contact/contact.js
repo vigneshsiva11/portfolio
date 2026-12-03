@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
+import RevealHeading from "../RevealHeading";
 import "./contact.css";
 
 const Contact = () => {
@@ -71,14 +72,8 @@ const Contact = () => {
   return (
     <section id="contact" className="contactSection">
       <div className="sectionShell contactShell">
-        <motion.div
-          className="contactLeft"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="contactPageTitle">Contact Me!</h2>
+        <div className="contactLeft">
+          <RevealHeading className="contactPageTitle">Contact Me!</RevealHeading>
           <p className="constDesc">
             Please fill out the form below to discuss any work opportunities.
           </p>
@@ -117,7 +112,7 @@ const Contact = () => {
               <p className={`contactStatus ${status.type}`}>{status.message}</p>
             )}
           </form>
-        </motion.div>
+        </div>
 
         <motion.div
           className="contactRight"

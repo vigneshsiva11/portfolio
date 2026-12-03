@@ -1,6 +1,6 @@
 # Vignesh Portfolio
 
-A modern single-page developer portfolio built with React and Framer Motion, featuring smooth section-based navigation, animated project showcases, an interactive particle background, custom cursor effects, and optional background music.
+A modern single-page developer portfolio built with React and Framer Motion, featuring smooth section-based navigation, animated project showcases, an interactive particle background, and custom cursor effects.
 
 ## Overview
 
@@ -23,12 +23,6 @@ The UI is optimized for a polished portfolio experience with motion and subtle a
   - Neural connection lines
   - Three.js depth particle layer
 - Custom cursor system with hover + motion behavior
-- Music controller:
-  - Dedicated music toggle button in hero controls
-  - Fade-in/fade-out playback transitions
-  - Looping playback
-  - Local/session persistence for music preference and prompt dismiss state
-  - Floating "Audio Experience" suggestion prompt
 - Responsive design for desktop and mobile viewports
 
 ## Tech Stack
@@ -90,6 +84,5 @@ npm run build
 Global effects are initialized once in `src/index.js`:
 
 - `initGlobalFX()` for background + cursor overlays
-- `initMusicController()` for global audio lifecycle
 
-This ensures effects and audio state persist smoothly during in-app navigation.
+This ensures effects persist smoothly during in-app navigation.

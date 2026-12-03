@@ -1,212 +1,504 @@
 .worksSection {
-  padding: 5rem 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem clamp(20px, 4vw, 64px) 120px;
+  scroll-margin-top: 16px;
   background:
     radial-gradient(46% 55% at 25% 35%, rgba(255, 255, 255, 0.04), transparent 70%),
-    linear-gradient(180deg, #0d1018 0%, #0e1016 100%);
+    linear-gradient(180deg, #0d1018 0%, var(--bg) 100%);
   border-top: 1px solid rgba(228, 222, 215, 0.08);
   border-bottom: 1px solid rgba(228, 222, 215, 0.08);
-  display: flex;
-  justify-content: center;
-}
-
-.worksTitle {
-  text-align: center;
-  font-size: clamp(2.2rem, 5.5vw, 4.2rem);
-  line-height: 0.95;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
 }
 
 .worksShell {
-  width: min(1240px, 92vw);
-  margin: 0 auto;
-}
-
-.workDesc {
-  max-width: 680px;
-  margin: 1rem auto 0;
-  text-align: center;
-  color: var(--text-muted);
-}
-
-.workCards {
-  margin-top: 2.4rem;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.1rem;
-}
-
-.workCard {
-  min-height: 560px;
-  border-radius: var(--card-radius);
-  background: #1f2534;
-  border: 1px solid rgba(228, 222, 215, 0.1);
-  display: grid;
-  grid-template-columns: 1fr minmax(380px, 50%);
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
-  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
   width: 100%;
-  max-width: 1240px;
+  max-width: 1360px;
   margin-inline: auto;
 }
 
-.workCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 26px 58px rgba(0, 0, 0, 0.36);
-  border-color: rgba(228, 222, 215, 0.2);
+.worksTitle {
+  text-align: left;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.065em;
 }
 
-.workCard:nth-child(2n) {
-  background: #232a3c;
+.worksTitle span {
+  color: #8d78e8;
 }
 
-.workContent {
-  padding: 2.35rem 2.45rem;
+.workDesc {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+  font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+}
+
+.workCards {
+  --strip-w: clamp(76px, 7vw, 100px);
   display: flex;
+  width: 100%;
+  max-width: 1360px;
+  height: clamp(420px, calc(100vh - 280px), 620px);
+  height: clamp(420px, calc(100svh - 280px), 620px);
+  gap: 16px;
+  margin: 1rem auto 0;
+}
+
+.workCard {
+  position: relative;
+  isolation: isolate;
+  flex: 0 1 0%;
+  min-width: var(--strip-w);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background:
+    radial-gradient(75% 65% at 38% 30%, rgba(255, 255, 255, 0.035), transparent 76%),
+    linear-gradient(145deg, #171a20 0%, #13161c 100%);
+  transition:
+    flex-grow 700ms cubic-bezier(0.77, 0, 0.18, 1),
+    border-color 250ms ease;
+  outline: none;
+}
+
+.workCard[data-active="true"] {
+  flex-grow: 1;
+  border-color: color-mix(in srgb, var(--project-accent) 35%, transparent);
+}
+
+.workCard:focus-visible,
+.workExpand:focus-visible,
+.workActionBtn:focus-visible {
+  outline: 2px solid var(--project-accent, #8d78e8);
+  outline-offset: 4px;
+}
+
+.workNoise {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.workIndex {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 14px;
+  color: var(--project-accent);
+  font: 700 11px/1 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.1em;
+}
+
+.workExpand {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(15, 17, 22, 0.3);
+  color: var(--text-main);
+  font: 300 1.35rem/1 "Mona Sans", sans-serif;
+  cursor: pointer;
+  transition: background 250ms ease, border-color 250ms ease;
+}
+
+.workExpand:hover {
+  border-color: var(--project-accent);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.workCollapsedTitle {
+  position: absolute;
+  z-index: 2;
+  bottom: 24px;
+  left: 50%;
+  max-height: calc(100% - 88px);
+  overflow: hidden;
+  color: var(--text-main);
+  font-family: "Syne", "Mona Sans", sans-serif;
+  font-size: clamp(0.8rem, 1vw, 0.95rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: translateX(-50%) rotate(180deg);
+  transform-origin: center;
+  transition: opacity 150ms ease, color 180ms ease;
+}
+
+.workCard:not([data-active="true"]):hover .workCollapsedTitle {
+  color: #fff;
+}
+
+.workCard[data-active="true"] .workCollapsedTitle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.workCard::after {
+  position: absolute;
+  z-index: 1;
+  right: -24px;
+  bottom: -34px;
+  width: 82px;
+  height: 72px;
+  border-radius: 48% 52% 0 38% / 45% 48% 0 54%;
+  background: var(--project-accent);
+  content: "";
+  opacity: 0.8;
+  transition:
+    width 700ms cubic-bezier(0.77, 0, 0.18, 1),
+    height 700ms cubic-bezier(0.77, 0, 0.18, 1),
+    opacity 300ms ease;
+}
+
+.workCard[data-active="true"]::after {
+  right: -10%;
+  bottom: -8%;
+  width: 38%;
+  height: 60%;
+  opacity: 0.34;
+  clip-path: polygon(0 10%, 40% 10%, 47% 18%, 51% 10%, 100% 10%, 100% 100%, 0 100%);
+}
+
+.workExpandedContent {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.workCard[data-active="true"] .workExpandedContent {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 250ms;
+}
+
+.workExpandedInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: clamp(440px, 40vw, 600px);
+  max-width: 100%;
+  height: 100%;
   flex-direction: column;
-  justify-content: flex-start;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 28px 36px;
+}
+
+.workEyebrow,
+.workProjectTitle,
+.workProjectSubtitle,
+.workProjectDescription,
+.workTechStack,
+.workActions {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 350ms ease,
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workCard[data-active="true"] .workEyebrow,
+.workCard[data-active="true"] .workProjectTitle,
+.workCard[data-active="true"] .workProjectSubtitle,
+.workCard[data-active="true"] .workProjectDescription,
+.workCard[data-active="true"] .workTechStack,
+.workCard[data-active="true"] .workActions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.workCard[data-active="true"] .workEyebrow {
+  transition-delay: 250ms;
+}
+
+.workCard[data-active="true"] .workProjectTitle {
+  transition-delay: 310ms;
+}
+
+.workCard[data-active="true"] .workProjectSubtitle {
+  transition-delay: 370ms;
+}
+
+.workCard[data-active="true"] .workProjectDescription {
+  transition-delay: 430ms;
+}
+
+.workCard[data-active="true"] .workTechStack {
+  transition-delay: 490ms;
+}
+
+.workCard[data-active="true"] .workActions {
+  transition-delay: 550ms;
+}
+
+.workEyebrow {
+  margin-bottom: 0.55rem;
+  color: var(--project-accent);
+  font: 700 0.7rem/1.3 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.14em;
+}
+
+.workEyebrow span {
+  padding: 0 0.3em;
+}
+
+.workProjectTitle {
+  margin: 0;
+  font-family: "Syne", "Mona Sans", sans-serif;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.workProjectSubtitle {
+  margin: 0.25rem 0 0.6rem;
+  color: var(--text-muted);
+  font: 600 0.75rem/1.3 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.workProjectDescription {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.55;
+  max-width: min(58ch, 100%);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.workTechStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+
+.workTechStack li {
+  padding: 6px 12px;
+  border: 1px solid rgba(228, 222, 215, 0.22);
+  border-radius: 999px;
+  color: var(--text-main);
+  font: 600 10.5px/1 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .workActions {
   display: flex;
-  gap: 0.9rem;
-  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .workActionBtn {
-  width: 86px;
-  height: 86px;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 15px;
+  border: 1px solid rgba(228, 222, 215, 0.28);
   border-radius: 999px;
-  background: #f3f3f4;
-  color: #0e1016;
-  display: grid;
-  place-items: center;
-  font-size: 2rem;
-  border: 1px solid rgba(14, 16, 22, 0.08);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    color 200ms ease,
+    background 200ms ease,
+    border-color 200ms ease;
 }
 
 .workActionBtn:hover {
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
-  background: #ffffff;
+  border-color: var(--project-accent);
+  background: var(--project-accent);
+  color: var(--bg);
 }
 
-.workContent h3 {
-  font-size: clamp(2rem, 3.8vw, 3.1rem);
-  line-height: 1;
-  margin-bottom: 0.9rem;
-  max-width: 540px;
-  overflow-wrap: anywhere;
-}
-
-.workContent p {
-  color: var(--text-muted);
-  line-height: 1.68;
-  max-width: 510px;
-  font-size: clamp(0.92rem, 1.2vw, 1.02rem);
-}
-
-.workImageWrap {
-  align-self: stretch;
-  justify-self: stretch;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 700px;
-  padding: 1rem 0.95rem;
-}
-
-.worksImg {
-  width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 20px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-@media (max-width: 980px) {
-  .worksShell {
-    width: min(1080px, 92vw);
-  }
-
-  .workCard {
-    grid-template-columns: 1fr;
-    min-height: 0;
-  }
-
-  .workImageWrap {
-    max-width: 100%;
-    padding: 0 1rem 1rem;
-  }
-
-  .worksImg {
-    border-radius: 18px;
-  }
-
-  .workContent {
-    padding: 1.45rem;
-  }
-
-  .workContent h3 {
-    font-size: clamp(1.7rem, 7vw, 2.4rem);
-  }
-
-  .workActions {
-    margin-bottom: 1.2rem;
-  }
-
-  .workActionBtn {
-    width: 68px;
-    height: 68px;
-    font-size: 1.55rem;
+@media (max-width: 1199px) and (min-width: 1024px) {
+  .workCards {
+    --strip-w: 72px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-height: 759px) and (min-width: 1024px) {
+  .workCards {
+    height: clamp(420px, calc(100vh - 280px), 620px);
+  }
+
+  .workProjectTitle {
+    font-size: 2rem;
+  }
+
+  .workProjectDescription {
+    -webkit-line-clamp: 2;
+  }
+
+  .workExpandedInner {
+    padding-block: 20px;
+  }
+}
+
+@media (max-width: 1023px) {
   .worksSection {
-    padding: 3.8rem 0;
-  }
-
-  .worksTitle {
-    font-size: clamp(1.8rem, 9vw, 2.6rem);
-  }
-
-  .workDesc {
-    font-size: 0.92rem;
+    justify-content: flex-start;
+    padding-top: 2rem;
   }
 
   .workCards {
-    gap: 1.4rem;
+    display: grid;
+    height: auto;
+    gap: 12px;
   }
 
-  .workActionBtn {
-    width: 56px;
-    height: 56px;
-    font-size: 1.2rem;
+  .workCard,
+  .workCard[data-active="true"] {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    flex: initial;
+    grid-template-rows: 72px 0fr;
+    transition:
+      grid-template-rows 500ms cubic-bezier(0.77, 0, 0.18, 1),
+      border-color 250ms ease;
   }
 
-  .workContent {
-    padding: 1.15rem;
+  .workCard[data-active="true"] {
+    grid-template-rows: 72px 1fr;
   }
 
-  .workContent h3 {
-    font-size: clamp(1.4rem, 7.6vw, 2rem);
+  .workIndex {
+    top: 14px;
+    left: 14px;
   }
 
-  .workContent p {
+  .workExpand {
+    top: 18px;
+    right: 14px;
+  }
+
+  .workCollapsedTitle {
+    top: 50%;
+    bottom: auto;
+    left: 50%;
+    max-width: calc(100% - 120px);
+    max-height: none;
     font-size: 0.9rem;
-    line-height: 1.6;
+    writing-mode: horizontal-tb;
+    transform: translate(-50%, -50%);
+  }
+
+  .workCard[data-active="true"] .workCollapsedTitle {
+    opacity: 0;
+  }
+
+  .workExpandedContent {
+    position: relative;
+    inset: auto;
+    grid-row: 2;
+    min-height: 0;
+    opacity: 1;
+    transition: none;
+    pointer-events: none;
+  }
+
+  .workCard[data-active="true"] .workExpandedContent {
+    pointer-events: auto;
+  }
+
+  .workExpandedInner {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 20px 24px 24px;
+  }
+
+  .workProjectTitle {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    white-space: normal;
+  }
+
+  .workCard:not([data-active="true"]) .workExpandedInner {
+    visibility: hidden;
+  }
+
+  .workCard[data-active="true"] .workEyebrow,
+  .workCard[data-active="true"] .workProjectTitle,
+  .workCard[data-active="true"] .workProjectSubtitle,
+  .workCard[data-active="true"] .workProjectDescription,
+  .workCard[data-active="true"] .workTechStack,
+  .workCard[data-active="true"] .workActions {
+    transition-delay: 0ms;
+  }
+
+  .workCard[data-active="true"]::after {
+    right: -36px;
+    bottom: -34px;
+    width: 120px;
+    height: 92px;
   }
 }
 
-@media (max-width: 400px) {
-  .workActionBtn {
-    width: 50px;
-    height: 50px;
-    font-size: 1.02rem;
+@media (max-width: 480px) {
+  .workExpandedInner {
+    padding: 18px 18px 22px;
+  }
+
+  .workProjectTitle {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workCard,
+  .workCard::after,
+  .workCollapsedTitle,
+  .workExpand span,
+  .workExpandedContent,
+  .workEyebrow,
+  .workProjectTitle,
+  .workProjectSubtitle,
+  .workProjectDescription,
+  .workTechStack,
+  .workActions {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    transform: none !important;
   }
 }

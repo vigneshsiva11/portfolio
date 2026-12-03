@@ -1,116 +1,263 @@
 .techSection {
-  padding: 5rem 0;
-  background: var(--bg);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(72px, 10vh, 120px) clamp(20px, 4vw, 64px) 140px;
+  scroll-margin-top: 0;
+  background:
+    radial-gradient(48% 54% at 82% 50%, rgba(124, 92, 255, 0.045), transparent 76%),
+    linear-gradient(180deg, #0d1018 0%, var(--bg) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.techShell {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+}
+
+.techHeading {
+  margin-bottom: clamp(20px, 3vh, 30px);
+}
+
+.techEyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: #7c5cff;
+  font: 600 0.75rem/1.2 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .techTitle {
-  text-align: center;
-  font-size: clamp(2.2rem, 5.6vw, 4.2rem);
-  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--text-main);
+  font-size: clamp(2.7rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.065em;
+  text-align: left;
   text-transform: uppercase;
-  line-height: 0.95;
+}
+
+.techTitle span {
+  color: #7c5cff;
 }
 
 .techDesc {
-  margin: 1rem auto 0;
-  max-width: 680px;
-  text-align: center;
+  margin: 12px 0 0;
   color: var(--text-muted);
+  font-size: clamp(0.9rem, 1.1vw, 1.02rem);
 }
 
-.techGroups {
-  margin-top: 2.3rem;
+.techRows {
   display: grid;
-  width: 100%;
-  max-width: 1240px;
-  margin-inline: auto;
-  gap: 1.25rem;
+  gap: 12px;
 }
 
-.techGroup {
-  border-radius: var(--card-radius);
-  background: #171b24;
-  border: 1px solid rgba(228, 222, 215, 0.12);
-  padding: 1.4rem;
-}
-
-.techGroup h3 {
-  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
-  margin-bottom: 0.9rem;
-  color: var(--text-main);
-}
-
-.techItems {
+.techRow {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.85rem;
-}
-
-.techItemCard {
-  display: flex;
+  grid-template-columns: 230px minmax(0, 1fr);
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 0.9rem;
-  border-radius: 14px;
-  background: #0f121a;
-  border: 1px solid rgba(228, 222, 215, 0.1);
-  min-height: 62px;
-  transition: transform 0.24s ease, border-color 0.24s ease;
+  column-gap: 28px;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #171a20 0%, #13161c 100%);
 }
 
-.techItemCard:hover {
-  transform: translateY(-3px);
-  border-color: rgba(228, 222, 215, 0.3);
-}
-
-.techIconWrap {
-  width: 36px;
-  height: 36px;
+.techCategory {
+  position: relative;
   display: grid;
-  place-items: center;
-  font-size: 1.35rem;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding-left: 12px;
 }
 
-.techLabel {
+.techCategory::before {
+  position: absolute;
+  inset: 9px auto 9px 0;
+  width: 3px;
+  border-radius: 4px;
+  background: var(--category-accent);
+  content: "";
+}
+
+.techCategoryIndex {
+  color: var(--category-accent);
+  font: 600 0.7rem/1 "SFMono-Regular", Consolas, monospace;
+}
+
+.techCategory h3 {
+  overflow: hidden;
+  margin: 0;
+  color: var(--text-main);
+  font-size: 0.94rem;
   font-weight: 700;
-  font-size: 0.96rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-@media (max-width: 640px) {
-  .techSection {
-    padding: 3.8rem 0;
+.techCategoryCount {
+  min-width: 30px;
+  padding: 5px 6px;
+  border: 1px solid color-mix(in srgb, var(--category-accent) 28%, transparent);
+  border-radius: 999px;
+  color: var(--category-accent);
+  font: 600 0.64rem/1 "SFMono-Regular", Consolas, monospace;
+  text-align: center;
+}
+
+.techTiles {
+  display: flex;
+  min-width: 0;
+  gap: 12px;
+}
+
+.techTile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  min-height: 60px;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 16%, transparent);
+  border-radius: 14px;
+  background:
+    radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--card-accent) 14%, transparent), transparent 72%),
+    color-mix(in srgb, var(--card-accent) 6%, rgba(9, 11, 16, 0.72));
+  cursor: default;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.techTile:hover {
+  z-index: 1;
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--card-accent) 44%, transparent);
+}
+
+.techTileIcon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  color: var(--tech-logo);
+  font-size: 1.2rem;
+}
+
+.techTileIcon img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.techTileCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.techTileName {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.techTileUsage {
+  overflow: hidden;
+  color: var(--text-muted);
+  font: 500 10.5px/1.2 "SFMono-Regular", Consolas, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1150px) and (min-width: 900px) {
+  .techRow {
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: 16px;
+    padding-inline: 12px;
   }
 
+  .techTiles {
+    gap: 8px;
+  }
+
+  .techTile {
+    gap: 7px;
+    padding-inline: 8px;
+  }
+
+  .techTileName {
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 899px) {
+  .techRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .techCategory {
+    min-height: 42px;
+  }
+
+  .techCategory::before {
+    inset-block: 7px;
+  }
+
+  .techTiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .techTile {
+    min-height: 58px;
+  }
+}
+
+@media (max-width: 560px) {
   .techTitle {
-    font-size: clamp(1.9rem, 9vw, 2.7rem);
+    font-size: clamp(2.5rem, 12vw, 4rem);
   }
 
-  .techDesc {
-    font-size: 0.92rem;
+  .techRow {
+    padding: 10px;
   }
 
-  .techGroup {
-    padding: 1rem;
+  .techTile {
+    gap: 7px;
+    padding: 7px;
   }
 
-  .techItems {
-    grid-template-columns: 1fr;
+  .techTileIcon {
+    width: 22px;
+    height: 22px;
+    flex-basis: 22px;
+    font-size: 1rem;
   }
 
-  .techItemCard {
-    min-height: 56px;
-    padding: 0.68rem 0.78rem;
+  .techTileName {
+    font-size: 0.72rem;
   }
+
 }
 
-@media (max-width: 400px) {
-  .techIconWrap {
-    width: 30px;
-    height: 30px;
-    font-size: 1.1rem;
-  }
-
-  .techLabel {
-    font-size: 0.88rem;
+@media (prefers-reduced-motion: reduce) {
+  .techTile {
+    transition: none;
   }
 }

@@ -10,8 +10,6 @@
   --line: rgba(228, 222, 215, 0.2);
   --card-radius: 28px;
   --container: min(1200px, 90vw);
-  --cursor-x: -100px;
-  --cursor-y: -100px;
 }
 
 * {
@@ -21,7 +19,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
@@ -31,24 +28,7 @@ body {
   color: var(--text-main);
   line-height: 1.45;
   overflow-x: hidden;
-  cursor: none;
   min-width: 320px;
-}
-
-body * {
-  cursor: none;
-}
-
-@media (pointer: coarse) {
-  body,
-  body * {
-    cursor: auto;
-  }
-
-  .cursorRing,
-  .cursorDot {
-    display: none;
-  }
 }
 
 h1,
@@ -78,54 +58,6 @@ video {
   .sectionShell {
     width: 94vw;
   }
-}
-
-.cursorRing,
-.cursorDot {
-  position: fixed;
-  left: 0;
-  top: 0;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate3d(var(--cursor-x), var(--cursor-y), 0);
-}
-
-.cursorRing {
-  width: 26px;
-  height: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.52);
-  border-radius: 50%;
-  margin-left: -13px;
-  margin-top: -13px;
-  transition: transform 0.14s ease-out, opacity 0.14s ease-out, border-color 0.14s ease-out;
-}
-
-.cursorDot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #ffffff;
-  margin-left: -2.5px;
-  margin-top: -2.5px;
-  opacity: 0.88;
-  transition: transform 0.14s ease-out, opacity 0.14s ease-out;
-}
-
-html.is-cursor-hover .cursorRing {
-  transform: translate3d(var(--cursor-x), var(--cursor-y), 0) scale(1.45);
-  border-color: rgba(255, 255, 255, 0.88);
-}
-
-html.is-cursor-hover .cursorDot {
-  transform: translate3d(var(--cursor-x), var(--cursor-y), 0) scale(0.85);
-}
-
-html.is-cursor-down .cursorRing {
-  transform: translate3d(var(--cursor-x), var(--cursor-y), 0) scale(1.1);
-}
-
-html.is-cursor-down .cursorDot {
-  transform: translate3d(var(--cursor-x), var(--cursor-y), 0) scale(1.25);
 }
 
 .reveal {

@@ -1,132 +1,174 @@
-import { motion } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import RevealHeading from "../RevealHeading";
+import projects from "./projects";
 import "./works.css";
 
-import project_image_1 from "../../assets/project_image_1.png";
-import project_image_2 from "../../assets/project_image_2.png";
-import project_image_4 from "../../assets/project_image_4.png";
-import classless from "../../assets/classless.png";
-import pathfinder from "../../assets/pathfinder.png";
-import quickchat from "../../assets/quickchat.png";
+const ProjectsAccordion = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const hoverTimer = useRef(null);
 
-const Works = () => {
-  const projects = [
-    {
-      img: quickchat,
-      title: "QuickChat - AI-Powered MERN Chat App",
-      description:
-        "A modern, full-stack MERN chat application featuring real-time messaging, comprehensive AI capabilities powered by Google Gemini, and a beautiful glassmorphic UI. Experience intelligent conversations with built-in safety moderation, language translation, and voice-to-text features.",
-      github: "https://github.com/vigneshsiva11/chat-app-mern",
-      liveLink: "https://chat-here-ws.vercel.app/",
+  useEffect(
+    () => () => {
+      window.clearTimeout(hoverTimer.current);
     },
-    {
-      img: classless,
-      title: "Classless - Inclusive AI Tutor",
-      description:
-        "Classless is an inclusive AI tutor that ensures every student can learn, regardless of their access to technology. Features include: Smartphone/Web App with AI tutor and step-by-step explanations in local languages, SMS Mode for feature phones where students text questions and receive AI-powered answers, IVR (Call-in Tutor) for students to call a toll-free number and ask in their language to get spoken answers, and Community Learning Stations with shared devices in schools for group learning.",
-      github: "https://github.com/vigneshsiva11/classless-app",
-    },
-    {
-      img: project_image_2,
-      title: "E-Commerce Website",
-      description:
-        "A modern, responsive E-Commerce Web Application built with HTML, CSS, and Font Awesome for UI icons. This comprehensive e-commerce template features multiple pages including home, shop, about, and contact sections with a fully designed shopping front end.",
-      github: "https://github.com/vigneshsiva11/ecommerce",
-      liveLink: "https://e-com-fe-eosin.vercel.app/",
-    },
-    {
-      img: project_image_4,
-      title: "Memory Matching Game",
-      description:
-        "A simple and fun Memory Matching Game built using HTML, CSS, and JavaScript, featuring icons from Font Awesome. Test your memory skills by flipping the cards and matching pairs!",
-      github: "https://github.com/vigneshsiva11/memorygame",
-      liveLink: "https://flip-here.vercel.app",
-    },
-    {
-      img: project_image_1,
-      title: "Currency Converter",
-      description:
-        "A simple, responsive Currency Converter Web App built using HTML, CSS, and JavaScript, powered by the Frankfurter API. Convert values between currencies with real-time exchange rates.",
-      github: "https://github.com/vigneshsiva11/currencyconverter",
-      liveLink: "https://currency-here.vercel.app",
-    },
-    {
-      img: pathfinder,
-      title: "Pathfinding Visualizer",
-      description:
-        "A fully interactive and responsive web application to visualize various pathfinding algorithms and maze generation techniques. Built with React, TypeScript, and Vite, this tool helps users understand how different algorithms navigate through a grid to find the shortest path between two points.",
-      github: "https://github.com/vigneshsiva11/path-finder-visualizer",
-      liveLink: "https://path-finder-algo-sigma.vercel.app/",
-    },
-  ];
+    []
+  );
+
+  useEffect(() => {
+    window.dispatchEvent(new Event("custom-cursor-target-change"));
+  }, [activeIndex]);
+
+  const activateOnHover = (index) => {
+    if (window.matchMedia("(max-width: 1023px)").matches) return;
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => setActiveIndex(index), 80);
+  };
+
+  const activateOnFocus = (index) => {
+    window.clearTimeout(hoverTimer.current);
+    setActiveIndex(index);
+  };
+
+  const activateOnClick = (index) => {
+    window.clearTimeout(hoverTimer.current);
+    setActiveIndex((current) =>
+      window.matchMedia("(max-width: 1023px)").matches && current === index
+        ? null
+        : index
+    );
+  };
+
+  const handlePanelKeyDown = (event, index) => {
+    if (
+      (event.key === "Enter" || event.key === " ") &&
+      event.target === event.currentTarget
+    ) {
+      event.preventDefault();
+      activateOnClick(index);
+    }
+  };
 
   return (
     <section id="works" className="worksSection">
-      <div className="sectionShell worksShell">
-        <motion.h2
-          className="worksTitle"
-          initial={{ opacity: 0, y: 26 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.55 }}
-        >
-          My Projects
-        </motion.h2>
-        <motion.p
-          className="workDesc"
-          initial={{ opacity: 0, y: 26 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.55, delay: 0.1 }}
-        >
-          Here are a few of my projects. Click to learn more about each one.
-        </motion.p>
+      <div className="worksShell">
+        <RevealHeading className="worksTitle">
+          Selected <span>Work</span>
+        </RevealHeading>
+        <p className="workDesc">
+          A few things I have built, explored, and brought to life.
+        </p>
 
-        <div className="workCards">
-          {projects.map((project, index) => (
-            <motion.article
-              key={project.title}
-              className="workCard"
-              initial={{ opacity: 0, y: 38 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55, delay: index * 0.08 }}
-            >
-              <div className="workContent">
-                <div className="workActions">
-                  <a
-                    className="workActionBtn"
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${project.title} GitHub`}
+        <div className="workCards" aria-label="Selected projects">
+          {projects.map((project, index) => {
+            const isActive = activeIndex === index;
+            const projectNumber = String(index + 1).padStart(2, "0");
+
+            return (
+              <article
+                key={project.shortTitle}
+                className="workCard"
+                data-active={isActive}
+                style={{ "--project-accent": project.accent }}
+                tabIndex={0}
+                role="button"
+                aria-expanded={isActive}
+                aria-label={`${project.shortTitle}${isActive ? ", expanded" : ", collapsed"}`}
+                data-cursor="project"
+                data-cursor-active={isActive}
+                data-cursor-accent={project.accent}
+                data-cursor-label={isActive ? "" : "VIEW"}
+                onMouseEnter={() => activateOnHover(index)}
+                onMouseLeave={() => window.clearTimeout(hoverTimer.current)}
+                onFocus={(event) => {
+                  if (event.target === event.currentTarget) {
+                    activateOnFocus(index);
+                  }
+                }}
+                onClick={(event) => {
+                  if (!event.target.closest("a, button")) {
+                    window.clearTimeout(hoverTimer.current);
+                    setActiveIndex(index);
+                  }
+                }}
+                onKeyDown={(event) => handlePanelKeyDown(event, index)}
+              >
+                <span className="workNoise" aria-hidden="true" />
+                <span className="workIndex" aria-hidden="true">
+                  {projectNumber}
+                </span>
+                {!isActive && (
+                  <button
+                    type="button"
+                    className="workExpand"
+                    aria-label={`Expand ${project.shortTitle}`}
+                    aria-expanded={false}
+                    data-cursor="project-plus"
+                    onClick={() => activateOnClick(index)}
                   >
-                    <FaGithub />
-                  </a>
-                  {project.liveLink && (
-                    <a
-                      className="workActionBtn"
-                      href={project.liveLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} Live Demo`}
-                    >
-                      <FaExternalLinkAlt />
-                    </a>
-                  )}
+                    <span aria-hidden="true">+</span>
+                  </button>
+                )}
+                <span className="workCollapsedTitle" aria-hidden="true">
+                  {project.shortTitle}
+                </span>
+
+                <div
+                  className="workExpandedContent"
+                  aria-hidden={!isActive}
+                  inert={!isActive}
+                >
+                  <div className="workExpandedInner">
+                    <p className="workEyebrow">
+                      {projectNumber} <span>·</span> PRJ / 26
+                    </p>
+                    <h3 className="workProjectTitle">{project.shortTitle}</h3>
+                    <p className="workProjectSubtitle">{project.subtitle}</p>
+                    <p className="workProjectDescription">
+                      {project.description}
+                    </p>
+                    <ul className="workTechStack" aria-label="Technology stack">
+                      {project.tags.slice(0, 5).map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                    <div className="workActions">
+                      <a
+                        className="workActionBtn"
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${project.shortTitle} on GitHub`}
+                        data-cursor="link"
+                        onClick={(event) => event.stopPropagation()}
+                      >
+                        <FaGithub aria-hidden="true" />
+                        <span>GitHub</span>
+                      </a>
+                      {project.live && (
+                        <a
+                          className="workActionBtn"
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${project.shortTitle} live demo`}
+                          data-cursor="link"
+                          onClick={(event) => event.stopPropagation()}
+                        >
+                          <FaExternalLinkAlt aria-hidden="true" />
+                          <span>Live demo</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-              </div>
-              <div className="workImageWrap">
-                <img src={project.img} alt={project.title} className="worksImg" />
-              </div>
-            </motion.article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 };
 
-export default Works;
+export default ProjectsAccordion;

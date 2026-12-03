@@ -1,0 +1,158 @@
+.custom-cursor-root {
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 250ms ease-out;
+}
+
+.custom-cursor-root.is-hidden {
+  opacity: 0;
+}
+
+.custom-cursor-position {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition:
+    width 250ms ease-out,
+    height 250ms ease-out,
+    opacity 250ms ease-out,
+    border-color 250ms ease-out,
+    background-color 250ms ease-out,
+    border-radius 250ms ease-out,
+    scale 250ms ease-out;
+}
+
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #fff;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+.custom-cursor-label,
+.custom-cursor-plus {
+  position: absolute;
+  opacity: 0;
+  color: #fff;
+  font: 700 0.62rem/1 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.1em;
+  transition: opacity 150ms ease-out;
+}
+
+.custom-cursor-label::before {
+  content: attr(data-label);
+}
+
+.custom-cursor-root[data-state="link"] .custom-cursor-ring {
+  scale: 1.6;
+}
+
+.custom-cursor-root[data-state="link"] .custom-cursor-dot {
+  scale: 0;
+}
+
+.custom-cursor-root[data-state="project"] .custom-cursor-ring {
+  width: 84px;
+  height: 84px;
+  border-color: var(--cursor-accent);
+  background: color-mix(in srgb, var(--cursor-accent) 90%, transparent);
+  mix-blend-mode: normal;
+}
+
+.custom-cursor-root[data-state="project"] .custom-cursor-label {
+  opacity: 1;
+}
+
+.custom-cursor-root[data-state="project"] .custom-cursor-label::before {
+  content: attr(data-label);
+}
+
+.custom-cursor-root[data-state="active-project"] .custom-cursor-ring {
+  width: 48px;
+  height: 48px;
+  border-color: var(--cursor-accent);
+  background: transparent;
+  mix-blend-mode: normal;
+}
+
+.custom-cursor-root[data-state="active-project"] .custom-cursor-label {
+  opacity: 0;
+}
+
+.custom-cursor-root[data-state="project"] .custom-cursor-dot,
+.custom-cursor-root[data-state="active-project"] .custom-cursor-dot,
+.custom-cursor-root[data-state="plus"] .custom-cursor-dot,
+.custom-cursor-root[data-state="input"] .custom-cursor-dot {
+  opacity: 0;
+  scale: 0;
+}
+
+.custom-cursor-root[data-state="plus"] .custom-cursor-ring {
+  scale: 1.1;
+}
+
+.custom-cursor-root[data-state="plus"] .custom-cursor-plus {
+  opacity: 1;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.custom-cursor-root[data-state="input"] .custom-cursor-ring {
+  width: 2px;
+  height: 24px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+
+.custom-cursor-root[data-down="true"] .custom-cursor-ring {
+  scale: 0.85;
+}
+
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
+}
+
+@media (pointer: coarse), (hover: none) {
+  .custom-cursor-root {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-cursor-root,
+  .custom-cursor-dot,
+  .custom-cursor-ring,
+  .custom-cursor-label,
+  .custom-cursor-plus {
+    transition-duration: 0.01ms !important;
+  }
+}

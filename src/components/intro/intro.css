@@ -1,566 +1,827 @@
-.introSection {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100vh;
-  padding: 2.4rem 0 2.5rem;
+html.intro-scroll-lock,
+body.intro-scroll-lock {
   overflow: hidden;
 }
 
-.introBackdrop,
-.introTint {
-  position: absolute;
-  inset: 0;
+body.intro-scroll-lock #fx-background-root {
+  z-index: 0;
+}
+
+body.intro-scroll-lock .main-container {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+.introSection {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: transparent;
 }
 
 .introBackdrop {
-  background:
-    radial-gradient(32% 50% at 16% 28%, rgba(255, 255, 255, 0.2), transparent 65%),
-    radial-gradient(30% 46% at 49% 70%, rgba(255, 255, 255, 0.14), transparent 70%),
-    radial-gradient(34% 52% at 83% 30%, rgba(255, 255, 255, 0.18), transparent 68%),
-    linear-gradient(180deg, #0b0f1a 0%, #0e1016 100%);
-  filter: blur(2px);
-  opacity: 0.8;
-  animation: homeBgDrift 14s ease-in-out infinite alternate;
-}
-
-.introBackdrop::before {
-  content: "";
   position: absolute;
-  inset: -10% -4%;
-  background:
-    repeating-linear-gradient(90deg,
-      rgba(6, 17, 44, 0.55) 0,
-      rgba(6, 17, 44, 0.55) 9%,
-      rgba(7, 10, 18, 0.85) 9%,
-      rgba(7, 10, 18, 0.85) 18%);
-  filter: blur(26px);
-  opacity: 0.42;
-}
-
-.introBackdrop::after {
-  content: "";
-  position: absolute;
+  z-index: 0;
   inset: 0;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.08) 0.6px, transparent 0.6px);
-  background-size: 2px 2px;
-  opacity: 0.08;
+  background:
+    radial-gradient(52% 56% at 50% 45%, rgba(32, 29, 42, 0.18), transparent 78%),
+    linear-gradient(180deg, rgba(10, 12, 19, 0.1), rgba(14, 16, 22, 0.42));
+  pointer-events: none;
 }
 
-.introTint {
-  background: linear-gradient(180deg,
-      rgba(14, 16, 22, 0.64) 0%,
-      rgba(14, 16, 22, 0.74) 46%,
-      rgba(14, 16, 22, 0.96) 100%);
+.heroShapes {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.introCenter,
-.introBottom {
-  position: relative;
-  z-index: 2;
+.heroShape {
+  position: absolute;
+  opacity: 0.82;
+  translate: var(--parallax-x, 0px) var(--parallax-y, 0px);
+  will-change: transform, translate;
 }
 
-.introCenter {
+.heroShape svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.heroShapeLeft {
+  top: 17%;
+  left: -118px;
+  width: clamp(190px, 23vw, 330px);
+  height: clamp(320px, 52vh, 470px);
+  transform: translate3d(-110%, 0, 0) rotate(-9deg);
+}
+
+.heroShapeRight {
+  top: 20%;
+  right: -142px;
+  width: clamp(205px, 25vw, 360px);
+  height: clamp(300px, 50vh, 450px);
+  transform: translate3d(110%, 0, 0) rotate(9deg);
+}
+
+.heroShapeTop {
+  top: -105px;
+  left: 50%;
+  width: clamp(300px, 40vw, 520px);
+  height: clamp(150px, 25vh, 240px);
+  transform: translate3d(-50%, -130%, 0) rotate(-3deg);
+}
+
+.heroShapeFloat {
+  width: 100%;
+  height: 100%;
+}
+
+.introSection.is-playing .heroShapeLeft {
+  animation: shape-enter-left 900ms cubic-bezier(0.18, 0.72, 0.23, 1) both;
+}
+
+.introSection.is-playing .heroShapeRight {
+  animation: shape-enter-right 900ms cubic-bezier(0.18, 0.72, 0.23, 1) both;
+}
+
+.introSection.is-playing .heroShapeTop {
+  animation: shape-enter-top 900ms cubic-bezier(0.18, 0.72, 0.23, 1) both;
+}
+
+.introSection.is-playing .heroShapeLeft .heroShapeFloat {
+  animation: shape-float 7.2s 900ms ease-in-out infinite;
+}
+
+.introSection.is-playing .heroShapeRight .heroShapeFloat {
+  animation: shape-float 6.4s 1.05s ease-in-out infinite reverse;
+}
+
+.introSection.is-playing .heroShapeTop .heroShapeFloat {
+  animation: shape-float 7.8s 1.2s ease-in-out infinite;
+}
+
+.introSection.is-finished .heroShapeLeft,
+.introSection.is-finished .heroShapeRight,
+.introSection.is-finished .heroShapeTop {
+  transform: none;
+}
+
+.introSection.is-finished .heroShapeLeft .heroShapeFloat {
+  animation: shape-float 7.2s ease-in-out infinite;
+}
+
+.introSection.is-finished .heroShapeRight .heroShapeFloat {
+  animation: shape-float 6.4s ease-in-out infinite reverse;
+}
+
+.introSection.is-finished .heroShapeTop .heroShapeFloat {
+  animation: shape-float 7.8s ease-in-out infinite;
+}
+
+.heroMain {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 28px);
   text-align: center;
-  margin-top: -4rem;
+  transform: translate(-50%, -50%) scale(1.12);
+  transform-origin: center;
 }
 
-.hello {
-  color: var(--text-main);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 0.5rem;
-  opacity: 0.86;
-  font-size: clamp(0.8rem, 1.2vw, 1rem);
+.introSection.is-playing .heroMain {
+  animation: hero-move-up 900ms cubic-bezier(0.77, 0, 0.18, 1) 2.6s forwards;
+}
+
+.introSection.is-finished .heroMain {
+  transform: translate(-50%, calc(-50% + var(--hero-final-y, -240px))) scale(1);
+}
+
+.heroNameFrame {
+  position: relative;
+  display: inline-block;
 }
 
 .introName {
-  font-size: clamp(5.9rem, 16vw, 13.5rem);
-  line-height: 0.82;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  margin: 0 auto;
+  color: #e4ded7;
+  font-size: min(15vw, 24svh);
   font-weight: 800;
-  letter-spacing: -0.045em;
+  line-height: 0.82;
+  letter-spacing: -0.065em;
   text-transform: uppercase;
-  color: #e4ded7;
+  white-space: nowrap;
 }
 
-.introTitle {
-  margin-top: 0.5rem;
-  font-size: clamp(1rem, 1.65vw, 1.5rem);
+.heroLetter {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.025em;
+  transition: transform 250ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.heroLetterFill,
+.heroEcho,
+.heroLetterLight {
+  display: inline-block;
+}
+
+.heroLetterFill {
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+  color: transparent;
+  clip-path: inset(0);
+  background: linear-gradient(180deg, #e4ded7 0%, #aaa59f 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.heroEcho {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  color: transparent;
+  opacity: 0;
+  -webkit-text-stroke: 1.5px currentColor;
+  text-stroke: 1.5px currentColor;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.heroEchoRose {
+  color: #fb7185;
+  transform: translate(-9px, -7px);
+}
+
+.heroEchoPurple {
+  color: #7c5cff;
+  transform: translate(9px, -4px);
+}
+
+.heroEchoGreen {
+  color: #34d399;
+  transform: translate(2px, 9px);
+}
+
+.heroLetterLight {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.heroLetterLight::before {
+  position: absolute;
+  inset: 0;
+  display: inline-block;
+  color: transparent;
+  background:
+    radial-gradient(
+      circle 110px at var(--mx, -220px) var(--my, -220px),
+      rgba(255, 255, 255, 0.18),
+      transparent 82%
+    );
+  background-clip: text;
+  -webkit-background-clip: text;
+  content: attr(data-letter);
+}
+
+.introName.is-lit .heroLetterLight {
+  opacity: 1;
+}
+
+.introSection.is-playing .heroLetterFill {
+  animation: letter-fill 380ms cubic-bezier(0.2, 0.72, 0.28, 1) calc(480ms + var(--letter-offset)) both;
+}
+
+.introSection.intro-done .heroLetterFill {
+  opacity: 1;
+  clip-path: inset(0);
+  color: transparent;
+  background: linear-gradient(180deg, #e4ded7 0%, #aaa59f 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.introSection.intro-done .heroEcho {
+  -webkit-text-stroke: 1px currentColor;
+  text-stroke: 1px currentColor;
+}
+
+.introSection.intro-done .heroEchoRose {
+  transform: translate(-6px, -4px);
+}
+
+.introSection.intro-done .heroEchoPurple {
+  transform: translate(6px, -3px);
+}
+
+.introSection.intro-done .heroEchoGreen {
+  transform: translate(2px, 6px);
+}
+
+.introSection.is-playing .heroEcho {
+  animation: echo-flicker 420ms ease-out calc(300ms + var(--letter-offset)) both;
+}
+
+.introSection.intro-done .heroLetter.is-tap-echo .heroEcho {
+  animation: echo-tap 500ms ease-out both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .introSection.intro-done .heroLetter.is-hovered {
+    transform: translateY(-8px);
+  }
+
+  .introSection.intro-done .heroLetter.is-neighbor {
+    transform: translateY(-3px);
+  }
+
+  .introSection.intro-done .heroLetter.is-hovered .heroEcho {
+    opacity: 1;
+  }
+}
+
+.heroSpark {
+  position: absolute;
+  z-index: 2;
+  width: clamp(22px, 3vw, 38px);
+  opacity: 0;
+  transform: scale(0.25) rotate(-24deg);
+  transform-origin: center;
+}
+
+.heroSparkBolt {
+  top: -12%;
+  left: -2%;
+}
+
+.heroSparkArrow {
+  top: 45%;
+  right: -3%;
+  width: clamp(28px, 3.5vw, 45px);
+  transform: scale(0.25) rotate(18deg);
+}
+
+.introSection.is-playing .heroSparkBolt {
+  animation: sparkle-pop 520ms cubic-bezier(0.16, 1.45, 0.38, 1) 1.5s both;
+}
+
+.introSection.is-playing .heroSparkArrow {
+  animation: sparkle-pop 520ms cubic-bezier(0.16, 1.45, 0.38, 1) 1.62s both;
+}
+
+.introSection.is-finished .heroSpark {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+}
+
+.heroRoleTag {
+  position: relative;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(100vw - 36px);
+  margin: clamp(8px, 2.2svh, 18px) auto 0;
+  padding: 8px 18px 10px;
+  color: var(--text-main);
+  font-size: clamp(0.95rem, 1.7vw, 1.35rem);
   font-weight: 700;
-  color: #e4ded7;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
-.introImageWrap {
-  margin: 1.4rem auto 0;
-  width: clamp(150px, 18vw, 245px);
-  border-radius: clamp(14px, 2vw, 30px);
+.heroRoleTag::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 3px;
+  background: #7c5cff;
+  content: "";
+  clip-path: inset(0 100% 0 0);
+  transform: skewX(-9deg);
+}
+
+.introSection.is-playing .heroRoleTag::before {
+  animation: role-wipe 400ms cubic-bezier(0.77, 0, 0.18, 1) 1.9s forwards;
+}
+
+.introSection.is-finished .heroRoleTag::before {
+  clip-path: inset(0);
+}
+
+.heroRoleText {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+}
+
+.introSection.is-playing .heroRoleText {
+  animation: role-type 560ms steps(20, end) 1.94s forwards;
+}
+
+.introSection.is-finished .heroRoleText {
+  clip-path: inset(0);
+}
+
+.heroPortrait {
+  position: absolute;
+  z-index: 2;
+  top: var(--hero-image-top, 350px);
+  left: 50%;
+  width: min(30svh, 243.75px);
+  height: min(40svh, 325px);
+  clip-path: inset(100% 0 0 0);
+  transform: translateX(-50%) perspective(900px)
+    translate3d(var(--portrait-x, 0px), var(--portrait-y, 0px), 0)
+    rotateX(var(--portrait-tilt-x, 0deg))
+    rotateY(var(--portrait-tilt-y, 0deg));
+  transform-origin: center;
+  transition: transform 160ms ease-out;
+}
+
+.introSection.is-playing .heroPortrait {
+  animation: portrait-reveal 900ms cubic-bezier(0.77, 0, 0.18, 1) 2.6s forwards;
+}
+
+.introSection.is-finished .heroPortrait {
+  clip-path: inset(0);
+}
+
+.heroPortrait::before {
+  position: absolute;
+  z-index: -1;
+  inset: 12% -20%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(124, 92, 255, 0.32), transparent 70%);
+  content: "";
+  filter: blur(26px);
+}
+
+.heroPortraitFrame {
+  height: 100%;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: clamp(14px, 2vw, 30px);
   background: #d8d8d8;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
 }
 
 .profileImage {
+  display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
   filter: grayscale(1);
-  transition: filter 0.26s ease, transform 0.26s ease;
+  transform: scale(1.15);
+  transition: filter 260ms ease, transform 260ms ease;
 }
 
-.introImageWrap:hover .profileImage {
+.introSection.is-playing .profileImage {
+  animation: portrait-image-settle 900ms cubic-bezier(0.77, 0, 0.18, 1) 2.6s forwards;
+}
+
+.introSection.is-finished .profileImage {
+  transform: scale(1);
+}
+
+.heroPortrait:hover .profileImage {
   filter: grayscale(0);
-  transform: scale(1.04);
 }
 
-.introBottom {
-  margin-top: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1.5rem;
+.heroFooter {
+  position: absolute;
+  z-index: 4;
+  bottom: clamp(76px, 10vh, 96px);
+  left: clamp(28px, 4vw, 64px);
+  width: min(440px, calc(100vw - 48px));
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
 }
 
 .introPitch {
-  max-width: 420px;
-  margin-left: clamp(28px, 3.2vw, 72px);
-  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
-  color: var(--text-main);
-  opacity: 0.9;
-  font-weight: 600;
-  text-wrap: balance;
+  max-width: 430px;
+  color: rgba(228, 222, 215, 0.9);
+  font-size: clamp(0.92rem, 1.25vw, 1.05rem);
+  font-weight: 500;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .introButtons {
   display: flex;
-  align-items: center;
-  gap: 0.72rem;
-  margin-right: clamp(20px, 3vw, 56px);
-  opacity: 0.9;
-}
-
-.actionBtn {
-  border: 1px solid rgba(228, 222, 215, 0.16);
-  border-radius: 999px;
-  background: rgba(17, 20, 30, 0.72);
-  color: var(--text-main);
-  height: 48px;
-  padding: 0 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
-}
-
-.actionBtn:hover,
-.actionBtn:focus-visible {
-  transform: translateY(-1px);
-  background: rgba(30, 34, 47, 0.9);
-  outline: none;
-}
-
-.actionBtnSocial {
-  width: 52px;
-  padding: 0;
-}
-
-.musicToggleBtn {
-  position: relative;
-  overflow: hidden;
-}
-
-.musicIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  transform-origin: center;
-}
-
-.musicGlyph {
-  width: 16px;
-  height: 16px;
-  display: block;
-  flex-shrink: 0;
-  transform-origin: center;
-}
-
-.musicToggleBtn.isPlaying .musicGlyph {
-  animation: musicSpin 6s linear infinite;
-}
-
-@keyframes musicSpin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.audioPrompt {
-  position: fixed;
-  right: 26px;
-  bottom: 28px;
-  width: min(340px, calc(100vw - 28px));
-  padding: 14px 14px 14px 12px;
-  border: 1px solid rgba(228, 222, 215, 0.16);
-  border-radius: 16px;
-  background: rgba(34, 39, 55, 0.88);
-  backdrop-filter: blur(10px);
-  color: var(--text-main);
-  display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
   gap: 10px;
-  z-index: 12000;
+  margin-top: 16px;
+}
+
+.introButtons .heroButton {
   opacity: 0;
-  transform: translate3d(14px, 10px, 0);
-  pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  box-shadow: 0 14px 32px rgba(5, 8, 16, 0.35);
+  transform: translateY(16px);
 }
 
-.audioPrompt.isVisible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  pointer-events: auto;
-}
-
-.audioPromptProgress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  overflow: hidden;
-  border-radius: 0 0 16px 16px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.audioPromptProgressBar {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform: scaleX(0);
-  transform-origin: left center;
-  background: linear-gradient(90deg, #8d6bff 0%, #b89dff 52%, #dbcfff 100%);
-}
-
-.audioPrompt.isVisible .audioPromptProgressBar {
-  animation: audioPromptTimer 6s linear forwards;
-}
-
-@keyframes audioPromptTimer {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.audioPromptIcon {
-  width: 28px;
-  height: 28px;
+.heroButton {
+  min-height: 43px;
+  padding: 0 17px;
+  border: 1px solid rgba(124, 92, 255, 0.48);
   border-radius: 999px;
-  background: rgba(228, 222, 215, 0.12);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.95rem;
-  flex-shrink: 0;
-}
-
-.audioPromptIcon svg {
-  width: 14px;
-  height: 14px;
-  display: block;
-}
-
-.audioPromptText strong {
-  display: block;
-  font-size: 0.9rem;
-  letter-spacing: 0.01em;
-}
-
-.audioPromptText p {
-  margin-top: 4px;
-  font-size: 0.82rem;
-  opacity: 0.84;
-  line-height: 1.4;
-}
-
-.audioPromptClose {
-  position: absolute;
-  right: 8px;
-  top: 8px;
-  width: 22px;
-  height: 22px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
+  background:
+    radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 92, 255, 0.2), transparent 74%),
+    rgba(24, 21, 39, 0.76);
   color: var(--text-main);
-  opacity: 0.72;
-  font-size: 0.85rem;
-  line-height: 1;
+  font: 650 0.78rem/1 "Mona Sans", sans-serif;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
 }
 
-.audioPromptClose:hover,
-.audioPromptClose:focus-visible {
+.heroButton:hover {
+  transform: translateY(-2px);
+  border-color: #9c87ff;
+}
+
+.heroButtonSecondary {
+  border-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(18, 20, 28, 0.76);
+}
+
+.heroButtonSecondary:hover {
+  border-color: rgba(251, 113, 133, 0.64);
+}
+
+.heroButton:focus-visible {
+  outline: 2px solid #a48fff;
+  outline-offset: 3px;
+}
+
+.introSection.is-playing .heroFooter {
+  animation: content-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) 3.2s forwards;
+}
+
+.introSection.is-playing .introButtons .heroButton:first-child {
+  animation: content-rise 440ms cubic-bezier(0.22, 1, 0.36, 1) 3.28s both;
+}
+
+.introSection.is-playing .introButtons .heroButton:last-child {
+  animation: content-rise 440ms cubic-bezier(0.22, 1, 0.36, 1) 3.36s both;
+}
+
+.introSection.is-finished .heroFooter,
+.introSection.is-finished .introButtons .heroButton {
   opacity: 1;
-  background: rgba(228, 222, 215, 0.12);
-  outline: none;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
-@media (max-width: 600px) {
-  .audioPrompt {
-    right: 10px;
-    bottom: 12px;
-    width: calc(100vw - 20px);
+.scrollHint {
+  position: absolute;
+  z-index: 4;
+  right: clamp(20px, 4vw, 64px);
+  bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 3px 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(228, 222, 215, 0.68);
+  font: 600 0.66rem/1 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.18em;
+  opacity: 0;
+  transform: translateY(16px);
+  cursor: pointer;
+  transition:
+    opacity 240ms ease,
+    transform 240ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.scrollHint:hover .scrollMouse,
+.scrollHint:focus-visible .scrollMouse {
+  border-color: #34d399;
+}
+
+.scrollHint:hover,
+.scrollHint:focus-visible {
+  color: var(--text-main);
+}
+
+.scrollHint:focus-visible {
+  outline: 2px solid #a48fff;
+  outline-offset: 3px;
+}
+
+.scrollHint:disabled {
+  cursor: default;
+}
+
+.scrollHint.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+}
+
+.scrollMouse {
+  display: block;
+  width: 22px;
+  height: 36px;
+  overflow: visible;
+  border: 1px solid rgba(228, 222, 215, 0.55);
+  border-radius: 11px;
+  transition: border-color 180ms ease;
+}
+
+.scrollMouse rect {
+  fill: transparent;
+  stroke: none;
+}
+
+.scrollMouseDot {
+  fill: #fb7185;
+  transform-origin: center;
+  animation: mouse-scroll-dot 1.6s ease-in-out infinite;
+}
+
+.introSection.is-playing .scrollHint {
+  animation: content-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) 3.42s forwards;
+}
+
+.introSection.is-finished .scrollHint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.introSection.is-finished .scrollHint.is-hidden {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+@keyframes shape-enter-left {
+  to { transform: translate3d(0, 0, 0) rotate(-9deg); }
+}
+
+@keyframes shape-enter-right {
+  to { transform: translate3d(0, 0, 0) rotate(9deg); }
+}
+
+@keyframes shape-enter-top {
+  to { transform: translate3d(-50%, 0, 0) rotate(-3deg); }
+}
+
+@keyframes shape-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes letter-fill {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes echo-flicker {
+  0% { opacity: 0; transform: translate(0, 0); }
+  16% { opacity: 0.96; }
+  27% { opacity: 0.18; }
+  42% { opacity: 0.86; }
+  64% { opacity: 0.62; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(0, 0); }
+}
+
+@keyframes echo-tap {
+  0%, 100% { opacity: 0; }
+  15%, 82% { opacity: 1; }
+}
+
+@keyframes sparkle-pop {
+  0% { opacity: 0; transform: scale(0.25) rotate(-24deg); }
+  62% { opacity: 1; transform: scale(1.18) rotate(5deg); }
+  82% { transform: scale(0.92) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes role-wipe {
+  to { clip-path: inset(0); }
+}
+
+@keyframes role-type {
+  to { clip-path: inset(0); }
+}
+
+@keyframes hero-move-up {
+  from { transform: translate(-50%, -50%) scale(1.12); }
+  to {
+    transform: translate(-50%, calc(-50% + var(--hero-final-y, -240px))) scale(1);
   }
 }
 
-@keyframes homeBgDrift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1.01);
-    filter: blur(2px);
-  }
-
-  100% {
-    transform: translate3d(-8px, 6px, 0) scale(1.05);
-    filter: blur(3px);
-  }
+@keyframes portrait-reveal {
+  to { clip-path: inset(0); }
 }
 
-@media (min-width: 1400px) {
-  .introSection {
-    padding-top: 2.7rem;
-    padding-bottom: 2.2rem;
+@keyframes portrait-image-settle {
+  to { transform: scale(1); }
+}
+
+@keyframes content-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mouse-scroll-dot {
+  0%, 100% { opacity: 0.4; transform: translateY(0); }
+  55% { opacity: 1; transform: translateY(12px); }
+}
+
+@media (max-width: 700px) {
+  .heroShapeLeft {
+    top: 22%;
+    left: -128px;
+    width: 210px;
+    height: 330px;
   }
 
-  .introCenter {
-    margin-top: -4.7rem;
+  .heroShapeRight {
+    top: 26%;
+    right: -145px;
+    width: 220px;
+    height: 320px;
+  }
+
+  .heroShapeTop {
+    top: -84px;
+    width: 330px;
+    height: 170px;
+  }
+
+  .heroMain {
+    max-width: calc(100vw - 24px);
+  }
+
+  .introSection.is-finished .heroMain {
+    top: var(--hero-final-top, 28px);
+    transform: translateX(-50%);
   }
 
   .introName {
-    font-size: 13.2rem;
+    line-height: 0.9;
+    letter-spacing: -0.07em;
   }
 
-  .introImageWrap {
-    width: 238px;
-    margin-top: 1.1rem;
+  .heroSparkBolt {
+    left: 0;
+    top: -24%;
+  }
+
+  .heroSparkArrow {
+    right: -2%;
+  }
+
+  .heroRoleTag {
+    margin-top: clamp(7px, 1.3svh, 11px);
+    padding: 7px 12px 8px;
+    font-size: clamp(0.82rem, 4vw, 1.08rem);
+  }
+
+  .heroPortraitFrame {
+    border-radius: 17px;
+  }
+
+  .introSection.is-finished .heroPortrait {
+    top: var(--hero-image-top, 170px);
+  }
+
+  .heroFooter {
+    bottom: auto;
+    left: 22px;
+    width: calc(100% - 44px);
+  }
+
+  .introSection.is-finished .heroFooter {
+    top: calc(var(--hero-image-top, 170px) + var(--hero-image-height, 180px) + 18px);
+    text-align: center;
   }
 
   .introPitch {
     max-width: 430px;
-  }
-}
-
-@media (max-width: 1200px) {
-  .introName {
-    font-size: clamp(5rem, 15vw, 11.2rem);
-  }
-
-  .introCenter {
-    margin-top: -3.3rem;
-  }
-
-  .introImageWrap {
-    width: clamp(145px, 19vw, 220px);
-  }
-}
-
-@media (max-width: 1024px) {
-  .introSection {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-  }
-
-  .introCenter {
-    margin-top: -2.7rem;
-  }
-
-  .introName {
-    font-size: clamp(4.4rem, 14.5vw, 9.2rem);
-  }
-
-  .introTitle {
-    font-size: clamp(0.95rem, 1.8vw, 1.35rem);
-  }
-
-  .introImageWrap {
-    margin-top: 1.2rem;
-    width: clamp(138px, 19vw, 188px);
-  }
-
-  .introPitch {
-    max-width: 380px;
-    font-size: 0.95rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .introSection {
-    height: auto;
-    min-height: 100vh;
-    padding-bottom: 6rem;
-  }
-
-  .introBottom {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    margin-top: 2rem;
-  }
-
-  .introPitch {
-    max-width: 640px;
-    margin-left: 0;
+    margin-inline: auto;
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 
   .introButtons {
-    margin-right: 0;
+    justify-content: center;
+    margin-top: 13px;
   }
+
+  .heroButton {
+    min-height: 41px;
+    padding-inline: 16px;
+  }
+
 }
 
-@media (max-width: 768px) {
-  .introSection {
-    min-height: 92vh;
-    padding-top: 1.6rem;
-    padding-bottom: 6.8rem;
-  }
-
-  .introCenter {
-    margin-top: 0.1rem;
-  }
-
-  .introName {
-    font-size: clamp(3.2rem, 18vw, 6rem);
-    line-height: 0.86;
-  }
-
-  .introTitle {
-    margin-top: 0.35rem;
-    font-size: clamp(0.95rem, 3vw, 1.15rem);
-  }
-
-  .introImageWrap {
-    margin-top: 1rem;
-    width: clamp(138px, 33vw, 184px);
-    border-radius: 20px;
-  }
-
+@media (max-width: 360px) {
   .introPitch {
-    max-width: 520px;
-    font-size: 0.93rem;
-  }
-
-  .introButtons {
-    gap: 0.6rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .introSection {
-    padding-top: 1.4rem;
-  }
-
-  .introCenter {
-    margin-top: -0.4rem;
-  }
-
-  .introImageWrap {
-    margin-top: 1.5rem;
-  }
-
-  .introBottom {
-    margin-top: 1.2rem;
-    gap: 1rem;
-  }
-
-  .introPitch {
-    margin-left: 0;
-  }
-}
-
-@media (max-width: 390px) {
-  .introSection {
-    min-height: 90vh;
-    padding-top: 1.2rem;
-    padding-bottom: 7.2rem;
-  }
-
-  .hello {
-    margin-bottom: 0.3rem;
-    font-size: 0.76rem;
-  }
-
-  .introName {
-    font-size: clamp(2.7rem, 19vw, 4.25rem);
-    line-height: 0.9;
-  }
-
-  .introTitle {
-    font-size: 0.92rem;
-  }
-
-  .introImageWrap {
-    margin-top: 0.9rem;
-    width: 142px;
-    border-radius: 18px;
-  }
-
-  .introBottom {
-    margin-top: 0.9rem;
-    gap: 0.85rem;
-    width: 100%;
-  }
-
-  .introPitch {
-    max-width: 320px;
-    font-size: 0.88rem;
-    line-height: 1.55;
-  }
-
-  .actionBtn {
-    height: 42px;
-    padding: 0 14px;
-    font-size: 0.8rem;
-  }
-
-  .actionBtnSocial {
-    width: 44px;
-    padding: 0;
-  }
-}
-
-@media (max-width: 340px) {
-  .introName {
-    font-size: 2.35rem;
-  }
-
-  .introTitle {
     font-size: 0.84rem;
   }
+}
 
-  .introPitch {
-    font-size: 0.82rem;
+@media (max-width: 767px) {
+  .scrollHint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introName.is-lit .heroLetterLight {
+    opacity: 0;
   }
 
-  .actionBtn {
-    height: 40px;
-    font-size: 0.74rem;
-    padding: 0 12px;
+  .heroShape,
+  .heroShapeFloat,
+  .heroLetter,
+  .heroLetterFill,
+  .heroEcho,
+  .heroLetterLight,
+  .heroSpark,
+  .heroRoleTag::before,
+  .heroRoleText,
+  .heroMain,
+  .heroPortrait,
+  .profileImage,
+  .heroFooter,
+  .heroButton,
+  .scrollHint,
+  .scrollMouseDot {
+    animation: none !important;
+    transition: none !important;
   }
 
-  .actionBtnSocial {
-    width: 40px;
+  .introSection.intro-done .heroLetter.is-hovered,
+  .introSection.intro-done .heroLetter.is-neighbor {
+    transform: none;
+  }
+
+  .introSection.intro-done .heroLetter.is-hovered .heroEcho,
+  .introSection.intro-done .heroLetter.is-tap-echo .heroEcho {
+    opacity: 1;
   }
 }

@@ -1,0 +1,167 @@
+html {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #7c5cff transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(124, 92, 255, 0.7),
+    rgba(52, 211, 153, 0.7)
+  );
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #7c5cff, #34d399);
+  background-clip: padding-box;
+}
+
+.scrollProgress {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #7c5cff 0%, #34d399 55%, #fb7185 100%);
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: opacity 300ms ease;
+  will-change: transform;
+}
+
+.scrollProgress.is-visible {
+  opacity: 1;
+}
+
+.sectionDots {
+  position: fixed;
+  z-index: 100;
+  top: 50%;
+  right: clamp(18px, 2.2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(8px);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.sectionDots.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0);
+}
+
+.sectionDot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sectionDot::after {
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(228, 222, 215, 0.48);
+  border-radius: 999px;
+  background: rgba(228, 222, 215, 0.26);
+  content: "";
+  transition:
+    width 200ms ease,
+    height 200ms ease,
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.sectionDot.is-active::after {
+  width: 10px;
+  height: 28px;
+  border-color: transparent;
+  background: linear-gradient(180deg, #7c5cff, #34d399);
+  box-shadow: 0 0 16px rgba(124, 92, 255, 0.32);
+}
+
+.sectionDot:hover::after,
+.sectionDot:focus-visible::after {
+  border-color: #34d399;
+  background: #34d399;
+}
+
+.sectionDot.is-active:hover::after,
+.sectionDot.is-active:focus-visible::after {
+  background: linear-gradient(180deg, #7c5cff, #34d399);
+}
+
+.sectionDot:focus-visible {
+  outline: 2px solid #a48fff;
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.sectionDotLabel {
+  position: absolute;
+  right: calc(100% + 10px);
+  padding: 6px 8px;
+  border: 1px solid rgba(228, 222, 215, 0.12);
+  border-radius: 6px;
+  background: rgba(14, 16, 22, 0.92);
+  color: var(--text-main);
+  font: 600 0.62rem/1 "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.sectionDot:hover .sectionDotLabel,
+.sectionDot:focus-visible .sectionDotLabel {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 1023px) {
+  .sectionDots {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollProgress,
+  .sectionDots,
+  .sectionDot::after,
+  .sectionDotLabel {
+    transition: none;
+  }
+}
